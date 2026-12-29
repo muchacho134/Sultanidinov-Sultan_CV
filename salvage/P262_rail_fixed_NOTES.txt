@@ -1,0 +1,13 @@
+P262 rail/handguard: rebuild as one closed solid from the original shell
+
+- Closed the original open shell (rail_completed) instead of the distorted lids:
+  inner skin = R4 fillets + 45 deg offset + R10.2 arch about the gas axis + x=+-6.51 + ceiling y=-231.11
+- Handguard z -215..66.93, bottom open at y -277.9; over the receiver only the
+  Picatinny strip, underside y -230.7 (above receiver top -233.9)
+- Window pattern mirrored to the left side; flat end faces at z -215 and 225
+- Checked: 1 solid, 0 free edges, valid, 0 self-intersections;
+  overlap 0 with Gas_Cylinder, P213, P223, P214; gas clearance 1.34 mm
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01W5qPrDej4dmSzKwNobQqeX
+

@@ -75,7 +75,13 @@ Open question: this structure was later merged into `Gun_full_assembly.step` on 
 
 `rail-fix` can be deleted; every commit is in `best-model` and `sharp-carson`.
 
-`sharp-carson` adds one commit: `output/P262_rail_fixed.step` (3.4 MB) and a preview PNG. The commit message is the only spec of that geometry: handguard z -215 to 66.93, bottom open at y -277.9, Picatinny strip underside y -230.7, window pattern mirrored, checked 1 solid / 0 free edges / 0 self-intersections / 1.34 mm gas clearance. `best-model` instead carries a "new rail" from the same day (commit `4ab77cf`). Before deleting `sharp-carson`, decide whether `P262_rail_fixed.step` is wanted; if so, copy it onto `best-model`.
+`sharp-carson` adds one commit: `output/P262_rail_fixed.step` (3.4 MB) and a preview PNG. The commit message is the only spec of that geometry: handguard z -215 to 66.93, bottom open at y -277.9, Picatinny strip underside y -230.7, window pattern mirrored, checked 1 solid / 0 free edges / 0 self-intersections / 1.34 mm gas clearance. `best-model` instead carries a "new rail" from the same day (commit `4ab77cf`).
+
+Those two files and the commit message are preserved in `salvage/` on this handover branch, so both branches are safe to delete. Deletion was attempted on 2026-12-29 but the session could not push ref deletions; run from a machine with write access:
+
+```bash
+git push origin --delete claude/rail-fix claude/sharp-carson-icb8hf
+```
 
 ## 4. Workstream B: car body CAD
 
@@ -152,7 +158,7 @@ If a successor is expected to continue B3 or redo A1, these must be handed over 
 
 ## 7. Recommended housekeeping (not done, your call)
 
-1. Delete `claude/rail-fix`. Decide on `P262_rail_fixed.step`, then delete `claude/sharp-carson-icb8hf`.
+1. Delete `claude/rail-fix` and `claude/sharp-carson-icb8hf` (approved; command in 3.3). Their only unique content is in `salvage/`.
 2. Rename the four kept branches to something descriptive, or move the whole CAD history to a dedicated repository. A CV repo with a 475 MB pack is awkward for everyone.
 3. Large binaries (STEP/STL up to 66 MB each) are plain git blobs. If the work continues, move them to Git LFS or an artifact store.
 4. Add the missing inputs from section 6, or a note on where they live.
